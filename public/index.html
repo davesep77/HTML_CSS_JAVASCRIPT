@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Full Stack Learning Platform">
+    <title>DevLearn - Mastery Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">DevLearn</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#documents">Documents</a></li>
+            <li id="auth-links">
+                <!-- Injected via JS -->
+                <a href="#" id="login-btn">Login</a>
+                <a href="#" id="register-btn" class="btn-primary">Get Started</a>
+            </li>
+            <li id="user-links" style="display: none;">
+                <span id="welcome-msg"></span>
+                <a href="#" id="logout-btn">Logout</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Master Full Stack Development</h1>
+            <p>Your journey from HTML to Backend Architecture starts here. Access premium resources and documentation.
+            </p>
+            <div class="hero-btns">
+                <a href="#documents" class="btn-primary">Browse Resources</a>
+                <a href="#about" class="btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Info Cards -->
+        <section id="about" class="grid-container">
+            <div class="card">
+                <h2>HTML5</h2>
+                <p>The structural foundation of the web.</p>
+            </div>
+            <div class="card">
+                <h2>CSS3</h2>
+                <p>Style and layout with modern aesthetics.</p>
+            </div>
+            <div class="card">
+                <h2>JavaScript</h2>
+                <p>Dynamic logic and interactivity.</p>
+            </div>
+            <div class="card">
+                <h2>Backend</h2>
+                <p>Node.js, MongoDB, and Server architecture.</p>
+            </div>
+        </section>
+
+        <!-- Documents Section -->
+        <section id="documents" class="documents-section">
+            <div class="section-header">
+                <h2>Learning Resources</h2>
+                <p>Download PDFs and implementation guides.</p>
+            </div>
+
+            <!-- Admin Upload Form -->
+            <div id="admin-panel" class="admin-panel" style="display: none;">
+                <h3>Admin Upload</h3>
+                <form id="upload-form">
+                    <input type="text" id="doc-title" placeholder="Document Title" required>
+                    <input type="text" id="doc-desc" placeholder="Description">
+                    <input type="file" id="doc-file" accept=".pdf,.doc,.docx" required>
+                    <button type="submit" class="btn-primary">Upload Document</button>
+                </form>
+            </div>
+
+            <!-- Category Filters -->
+            <div class="category-filters">
+                <button class="category-tab active" data-category="all">All</button>
+                <button class="category-tab" data-category="html">HTML</button>
+                <button class="category-tab" data-category="css">CSS</button>
+                <button class="category-tab" data-category="javascript">JavaScript</button>
+            </div>
+
+            <div id="documents-list" class="documents-grid">
+                <!-- Documents injected via JS -->
+                <div class="loading">Loading resources...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DevLearn Platform. built with HTML, CSS, JS, Node, Mongo.</p>
+    </footer>
+
+    <!-- Modals -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="login-form-container">
+                <h2>Login</h2>
+                <form id="login-form">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <p>New here? <a href="#" id="switch-to-register">Create account</a></p>
+            </div>
+            <div id="register-form-container" style="display: none;">
+                <h2>Register</h2>
+                <form id="register-form">
+                    <input type="text" id="reg-username" placeholder="Username" required>
+                    <input type="email" id="reg-email" placeholder="Email" required>
+                    <input type="password" id="reg-password" placeholder="Password" required>
+                    <label style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem;">
+                        <input type="checkbox" id="reg-admin"> Register as Admin (Demo)
+                    </label>
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                </form>
+                <p>Already have an account? <a href="#" id="switch-to-login">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
